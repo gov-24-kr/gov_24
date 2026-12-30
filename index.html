@@ -384,7 +384,7 @@ function render() {
 }
 
 function qr() {
-  const VERIFY_BASE = "https://gov-24-kr.github.io/gov_24/verify.html";
+  const VERIFY_BASE = "http://plus.gov-24.kro.kr/verify.html";
   const birth = "20" + String(state.r1).slice(0, 2);   // 앞자리 000101 → 2000
   const now = new Date();
   const p = n => String(n).padStart(2, "0");
