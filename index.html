@@ -384,9 +384,13 @@ function render() {
 }
 
 function qr() {
-  const seed = new Date().getTime();
-  const dataString = `${state.name}|${state.r1}-${state.r2}|${state.a1} ${state.a2}|${state.date}|${seed}`;
-  QRCode.toCanvas(document.getElementById("v-qr"), dataString, { width: 125, margin: 0, errorCorrectionLevel: 'L' });
+  const VERIFY_BASE = "https://gov-24-kr.github.io/gov_24/verify.html";
+  const birth = "20" + String(state.r1).slice(0, 2);   // 앞자리 000101 → 2000
+  const now = new Date();
+  const p = n => String(n).padStart(2, "0");
+  const time = `${now.getFullYear()}.${p(now.getMonth()+1)}.${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+  const url = `${VERIFY_BASE}?name=${encodeURIComponent(state.name)}&birth=${birth}&time=${encodeURIComponent(time)}`;
+  QRCode.toCanvas(document.getElementById("v-qr"), url, { width: 125, margin: 0, errorCorrectionLevel: 'L' });
 }
 
 function timer() {
