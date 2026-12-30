@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; style-src-elem 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'; worker-src blob:; base-uri 'none'; frame-src 'none'"><style>html{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.45) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}::-webkit-scrollbar-thumb{background:rgba(128,128,128,.4);border:2px solid transparent;border-radius:8px;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(128,128,128,.65)}</style><script>(function () {
+  var keyOutPixels = function jT(e,t,n,r,i,a,o){var s=t*n,c=Math.max(0,i),l=Math.max(0,a),u=[],d=[],f,p,m;for(f=0;f<3;f++)(r[f]>=128?u:d).push(f);var h=new Uint8Array(s),g=0;for(p=0;p<s;p++){m=p*4;var _=e[m]-r[0],v=e[m+1]-r[1],y=e[m+2]-r[2],b=Math.sqrt(_*_+v*v+y*y);if(b<=c){e[m+3]=0,g++;continue}if(l>0&&b<c+l){var x=(b-c)/l;for(f=0;f<3;f++)e[m+f]=Math.max(0,Math.min(255,Math.round((e[m+f]-(1-x)*r[f])/x)));e[m+3]=Math.round(e[m+3]*x),h[p]=1}}if(!o||!u.length||!d.length)return g;for(p=0;p<s;p++)if(m=p*4,e[m+3]!==0){var S=p%t,C=(p-S)/t;if(h[p]===1||S>0&&e[m-1]===0||S<t-1&&e[m+7]===0||C>0&&e[m-t*4+3]===0||C<n-1&&e[m+t*4+3]===0){var w=255,T=0;for(f=0;f<u.length;f++)w=Math.min(w,e[m+u[f]]);for(f=0;f<d.length;f++)T=Math.max(T,e[m+d[f]]);if(w>T)for(f=0;f<u.length;f++)e[m+u[f]]-=w-T}}return g}
+  var cornerKey = function MT(e,t,n){for(var r=[0,t-1,(n-1)*t,n*t-1],i=[0,0,0],a=0;a<4;a++)for(var o=0;o<3;o++)i[o]+=e[r[a]*4+o];return[Math.round(i[0]/4),Math.round(i[1]/4),Math.round(i[2]/4)]}
+  var readKey = function (color) {
+    if (Array.isArray(color) && color.length === 3) return [Number(color[0]) | 0, Number(color[1]) | 0, Number(color[2]) | 0]
+    var hex = String(color).replace(/^#/, '')
+    if (/^[0-9a-f]{3}$/i.test(hex)) hex = hex.charAt(0) + hex.charAt(0) + hex.charAt(1) + hex.charAt(1) + hex.charAt(2) + hex.charAt(2)
+    if (!/^[0-9a-f]{6}$/i.test(hex)) throw new Error('keyOut color must be "#rrggbb" or [r, g, b]; "' + String(color).slice(0, 20) + '" is not one.')
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)]
+  }
+  var decode = function (source) {
+    if (typeof source === 'string') {
+      var blobOf = window.nokeep && window.nokeep.assetBlob
+      if (!blobOf) throw new Error('There is no asset called "' + source.slice(0, 40) + '". Declare it in the artifact\'s assets first.')
+      return blobOf(source).then(function (blob) { return blob ? createImageBitmap(blob) : null })
+    }
+    if (typeof Blob !== 'undefined' && source instanceof Blob) return createImageBitmap(source)
+    if (source && source.tagName === 'IMG' && !(source.complete && source.naturalWidth)) return source.decode().then(function () { return source })
+    return source
+  }
+  window.nokeep = window.nokeep || {}
+  window.nokeep.keyOut = function (source, options) {
+    var o = options || {}
+    return Promise.resolve().then(function () { return decode(source) }).then(function (image) {
+      var canvas = document.createElement('canvas')
+      // A slot whose picture is gone is already reported as missing; the page gets a clear pixel.
+      if (!image) { canvas.width = 1; canvas.height = 1; return canvas }
+      var w = image.naturalWidth || image.videoWidth || image.width, h = image.naturalHeight || image.videoHeight || image.height
+      if (!w || !h) throw new Error('keyOut was given a picture with no size: pass an asset slot name, or wait for the image to load.')
+      canvas.width = w; canvas.height = h
+      var ctx = canvas.getContext('2d', { willReadFrequently: true })
+      ctx.drawImage(image, 0, 0)
+      var frame
+      try { frame = ctx.getImageData(0, 0, w, h) } catch (e) { throw new Error('keyOut cannot read this picture\'s pixels. Pass its asset slot name instead: nokeep.keyOut("slot").') }
+      var key = o.color === undefined ? cornerKey(frame.data, w, h) : readKey(o.color)
+      keyOutPixels(frame.data, w, h, key, o.tolerance === undefined ? 90 : Number(o.tolerance), o.softness === undefined ? 60 : Number(o.softness), o.despill !== false)
+      ctx.putImageData(frame, 0, 0)
+      return canvas
+    })
+  }
+})()</script><style>[data-asset-broken]{outline:1px dashed #D6CCB8;outline-offset:-1px;border-radius:14px;background:rgba(23,21,15,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236A6255' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5'/%3E%3C/svg%3E") center/24px 24px no-repeat;min-width:48px;min-height:48px}@media (prefers-color-scheme: dark){[data-asset-broken]{outline-color:#3A362F;background-color:rgba(241,236,224,.045);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23979080' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='m4 17 5-4.5 4 3.5 2.5-2 4.5 3.5'/%3E%3C/svg%3E")}}</style><script>(function () {
+  window.addEventListener('error', function (event) {
+    var el = event.target
+    var tag = el && el.tagName ? String(el.tagName).toLowerCase() : ''
+    if (tag !== 'img' && tag !== 'image' && tag !== 'video' && tag !== 'audio' && tag !== 'source') return
+    var box = tag === 'source' && el.parentNode && el.parentNode.tagName ? el.parentNode : el
+    if (box.hasAttribute('data-asset') || box.hasAttribute('data-asset-broken')) return
+    var src = String(el.getAttribute('src') || el.getAttribute('href') || '')
+    if (!src) return
+    box.setAttribute('data-asset-broken', '')
+    var mark = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22150%22%2F%3E"
+    if (tag === 'img') el.setAttribute('src', mark)
+    else if (tag === 'image') el.setAttribute('href', mark)
+    var said = 'The picture "' + src.slice(0, 80) + '" could not load: a page here loads nothing by address (a file name, a web link or a pic: id). Declare the chat\'s pictures in assets and show them with <img data-asset="slot">.'
+    ;(function (text) { console.error(text) })(said)
+  }, true)
+})()</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성인 인증 완료</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Dotum", sans-serif;
+    letter-spacing: -0.5px;
+    background: linear-gradient(180deg, #e9fbf1 0%, #f4fdf8 40%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 430px;
+    padding: 70px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .shield {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2fd98b, #17b26a);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 40px rgba(23,178,106,.28);
+    margin-bottom: 34px;
+  }
+  .shield svg { width: 78px; height: 78px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #d9f5e6;
+    color: #12915a;
+    font-size: 15px; font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #17b26a; }
+  h1 {
+    font-size: 34px; font-weight: 800; color: #14202b;
+    margin-bottom: 20px; letter-spacing: -1px;
+  }
+  .sub {
+    text-align: center;
+    font-size: 17px; line-height: 1.65;
+    color: #5c6b76;
+    margin-bottom: 40px;
+  }
+  .card {
+    width: 100%;
+    background: #fff;
+    border-radius: 22px;
+    padding: 30px 26px;
+    box-shadow: 0 10px 30px rgba(20,40,60,.06);
+    margin-bottom: 22px;
+  }
+  .card h2 {
+    font-size: 15px; font-weight: 600; color: #9aa7b1;
+    margin-bottom: 22px;
+  }
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 0;
+  }
+  .row + .row { border-top: 1px solid #f2f5f7; }
+  .row .k { font-size: 16px; color: #7c8a95; }
+  .row .v { font-size: 17px; font-weight: 700; color: #1d2b36; }
+  .row .v.green { color: #17b26a; }
+  .notice {
+    width: 100%;
+    background: #f2f4f6;
+    border-radius: 16px;
+    padding: 20px 22px;
+    font-size: 14.5px; line-height: 1.6;
+    color: #6b7883;
+    text-align: center;
+  }
+  .form {
+    width: 100%;
+    background: #fff;
+    border-radius: 22px;
+    padding: 26px 24px;
+    box-shadow: 0 10px 30px rgba(20,40,60,.06);
+    margin-bottom: 22px;
+  }
+  .form h2 { font-size: 15px; font-weight: 600; color: #9aa7b1; margin-bottom: 18px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 14px; color: #7c8a95; margin-bottom: 7px; }
+  .field input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 13px 14px;
+    border: 1px solid #e3e9ed;
+    border-radius: 12px;
+    background: #fbfdfe;
+    color: #1d2b36;
+    outline: none;
+  }
+  .field input:focus { border-color: #17b26a; background: #fff; }
+  .btn {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px; font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #2fd98b, #17b26a);
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(23,178,106,.25);
+  }
+  .btn:active { transform: translateY(1px); }
+  .row .v.red { color: #e0454b; }
+  .shield.minor {
+    background: radial-gradient(circle at 35% 30%, #f08a8f, #d94a52);
+    box-shadow: 0 18px 40px rgba(217,74,82,.28);
+  }
+  .pill.minor { background: #fde3e4; color: #c93b42; }
+  .pill.minor .dot { background: #d94a52; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="shield">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 2.5 4.5 5.4v5.2c0 4.7 3.2 8.9 7.5 10.4 4.3-1.5 7.5-5.7 7.5-10.4V5.4L12 2.5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.6 11.8l2.4 2.4 4.4-4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="pill" id="pill"><span class="dot"></span><span id="pillText">성인 인증 완료</span></div>
+
+  <h1 id="title">만 19세 이상 확인</h1>
+  <p class="sub">정부24 모바일 신분증으로<br>성인 여부가 확인되었습니다.</p>
+
+  <div class="card">
+    <h2>인증 정보</h2>
+    <div class="row"><span class="k">성명</span><span class="v" id="vName">홍길동</span></div>
+    <div class="row"><span class="k">생년</span><span class="v" id="vBirth">2006년생</span></div>
+    <div class="row"><span class="k">연령 확인</span><span class="v green" id="vAge">만 19세 이상</span></div>
+    <div class="row"><span class="k">인증 수단</span><span class="v">모바일 신분증</span></div>
+    <div class="row"><span class="k">인증 시각</span><span class="v" id="vTime">2026.12.30 01:39:13</span></div>
+  </div>
+
+  <div class="notice">본 확인서는 판매자 확인용이며, 인증 시각으로부터 1분간 유효합니다.</div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const nowStr = () => {
+    const d = new Date();
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  };
+  const parseTime = s => {
+    const m = String(s).trim().match(/^(\d{4})[.\-\s]+(\d{1,2})[.\-\s]+(\d{1,2})(?:[\s,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  };
+
+  function readParams() {
+    const q = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const get = k => (q.get(k) || hash.get(k) || '').trim();
+    return {
+      name: get('name') || get('이름') || get('성명'),
+      birth: get('birth') || get('생년') || get('년'),
+      time: get('time') || get('시각') || get('인증시각')
+    };
+  }
+
+  function apply() {
+    const p = readParams();
+    const name = p.name || '홍길동';
+    const birthRaw = p.birth.replace(/\D/g, '');
+    const birth = birthRaw.length === 4 ? +birthRaw : 2006;
+    const t = p.time;
+    const time = (t && parseTime(t)) ? t : nowStr();
+    const base = parseTime(time) || new Date();
+    const age = base.getFullYear() - birth - ((base.getMonth() < 0 || (base.getMonth() === 0 && base.getDate() < 1)) ? 1 : 0);
+    const adult = age >= 19;
+
+    $('vName').textContent = name;
+    $('vBirth').textContent = birth + '년생';
+    $('vTime').textContent = time;
+
+    const vAge = $('vAge');
+    vAge.textContent = adult ? '만 19세 이상' : '만 19세 미만';
+    vAge.className = 'v ' + (adult ? 'green' : 'red');
+
+    $('title').textContent = adult ? '만 19세 이상 확인' : '만 19세 미만 확인';
+    $('pillText').textContent = adult ? '성인 인증 완료' : '성인 인증 불가';
+    $('pill').className = 'pill' + (adult ? '' : ' minor');
+    document.querySelector('.shield').className = 'shield' + (adult ? '' : ' minor');
+    document.querySelector('.sub').innerHTML = adult
+      ? '정부24 모바일 신분증으로<br>성인 여부가 확인되었습니다.'
+      : '정부24 모바일 신분증으로<br>성인 요건이 확인되지 않았습니다.';
+  }
+
+  apply();
+</script>
+</body>
+</html>
