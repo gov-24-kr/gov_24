@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>정부24</title>
+<link rel="apple-touch-icon" href="https://postimg.cc/kD62K9R4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  body { 
+    margin: 0; 
+    background: #e6f3ff; 
+    font-family: "Malgun Gothic", "Dotum", "Apple SD Gothic Neo", sans-serif; 
+    letter-spacing: -1.0px; 
+    -webkit-tap-highlight-color: transparent; 
+  }
+  
+  .header { display: flex; align-items: center; padding: 20px 20px; background: #e6f3ff; }
+  .header-left { display: flex; align-items: center; color: #000; }
+  
+  .sharp-arrow {
+    width: 0; height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-right: 15px solid #333;
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .gov-text { 
+    font-size: 17px; 
+    font-weight: 400; 
+    letter-spacing: -1.5px; 
+    color: #000;
+  }
+  
+  .logo-img { width: 24px; height: 24px; margin: 0 10px 0 15px; object-fit: contain; }
+  .service-name { font-size: 17px; font-weight: 600; color: #111; letter-spacing: -1.1px; }
+  .menu-btn { margin-left: auto; font-size: 30px; cursor: pointer; padding: 5px; color: #333; }
+
+  .card { 
+    margin: 0 15px; 
+    background: white; 
+    border-radius: 25px; 
+    padding: 35px 25px 30px 25px; 
+    position: relative; 
+    display: flex; 
+    flex-direction: column; 
+    height: 590px; 
+    box-sizing: border-box; 
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+  }
+  
+  .photo { display: flex; justify-content: center; margin-bottom: 25px; }
+  .profile { width: 145px; height: 185px; object-fit: cover; border-radius: 0; background: #eee; }
+
+
+// 파일 선택 핸들러에서
+const dataUrl = await fileToSmallDataUrl(file, 400, 0.85); // 약 30~60KB
+data.pic = dataUrl;
+
+  .name { font-size: 28px; font-weight: 800; color: #000; margin-bottom: 8px; }
+  .rrn { font-size: 18px; font-weight: 600; color: #333; margin-bottom: 12px; display: none; }
+  .addr { font-size: 16px; color: #888; font-weight: 500; line-height: 1.5; word-break: keep-all; }
+
+  .sw-box { width: 56px; height: 32px; background: #c1c1c1; border-radius:30px; position: relative; cursor: pointer; display: none; margin-top: 10px;}
+  .sw-circle { width: 28px; height: 28px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: 0.2s; }
+  .sw-box.active { background: #4b4b4b; }
+  .sw-box.active .sw-circle { left: 26px; }
+
+  .qr-canvas { width: 125px; height: 125px; }
+
+  .timer-ui { margin-top: 10px; display: flex; flex-direction: column; }
+  .bar-bg { height: 5px; background: #f0f2f6; border-radius: 3px; margin-bottom: 10px; overflow: hidden; order: 1; }
+  .bar-fill { height: 100%; width: 100%; background: #2f6df6; transition: 0.1s linear; }
+  .time-info { display: flex; justify-content: space-between; font-size: 15px; color: #2f6df6; font-weight: 600; order: 2; margin-bottom: 5px; }
+  
+  .qr-txt { text-align: center; font-size: 15px; color: #b0b0b0; line-height: 1.2; margin-top: 5px; order: 3; }
+  #v-clock { color:#d1d1d1; font-size:17px; margin-top: 2px; display:block; font-weight: 500; }
+
+  .issue-ui { margin-top: auto; text-align: center; display: none; padding-bottom: 15px; }
+  .issue-date { font-size: 17px; color: #777; margin-bottom: 6px; display: block; letter-spacing: 0.5px; }
+  .issuer-name { font-size: 20px; font-weight: 600; color: #222; }
+
+  .btn-show { position: absolute; bottom: 0; left: 0; width: 100%; padding: 24px; background: #2e6ff2; color: white; border: none; border-radius: 0 0 25px 25px; font-size: 19px; font-weight: 600; z-index: 100; cursor: pointer;}
+  .btn-back { position: fixed; bottom: 50px; left: 20px; width: 55px; height: 55px; background: white; border-radius: 50%; display: none; align-items: center; justify-content: center; z-index: 200; border: 1px solid #eee; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; cursor: pointer;}
+
+  .panel-edit { position: fixed; right: -100%; top: 0; width: 85%; height: 100%; background: white; padding: 25px; transition: 0.3s; z-index: 1000; box-sizing: border-box; overflow-y: auto; box-shadow: -5px 0 15px rgba(0,0,0,0.1);}
+  .panel-edit.active { right: 0; }
+  .panel-edit h3 { margin-bottom: 25px; font-weight: 800; font-size: 22px;}
+  .panel-edit input { width: 100%; padding: 13px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 16px; display: block; }
+  .panel-edit button { width: 100%; padding: 16px; background: #2f6df6; color: white; border: none; border-radius: 10px; margin-top: 15px; font-weight: bold; font-size: 16px; cursor: pointer; }
+
+  .footer-notice { position: fixed; bottom: 0; width: 100%; background: #9dafff; height: 42px; display: flex; align-items: center; overflow: hidden; pointer-events: none; z-index: 50; }
+  .marquee-container { display: flex; width: 100%; white-space: nowrap; }
+  .notice-msg { color: white; font-size: 12px; padding-right: 50px; animation: marquee-infinite 15s linear infinite; font-weight: 500; }
+  @keyframes marquee-infinite { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+#login-wrap {
+  position: fixed; inset: 0; z-index: 5000;
+  background: #1b1b1b;   /* ← rgba(0,0,0,.6) 대신 이걸로 */
+  display: flex; align-items: center; justify-content: center;
+}
+
+#login-wrap.hide { display: none; }
+
+.login-box {
+  background: #fff; border-radius: 12px; padding: 26px 24px;
+  width: 320px; max-width: 90vw;
+  box-shadow: 0 10px 34px rgba(0,0,0,.3);
+  font-family: inherit;
+}
+.login-box h2 {
+  font-size: 18px; margin: 0 0 18px; text-align: center; color: #1a3a7a;
+}
+.login-box input {
+  width: 100%; box-sizing: border-box;
+  padding: 11px 12px; margin-bottom: 10px;
+  border: 1px solid #ccd; border-radius: 7px;
+  font-size: 14px;
+}
+.login-box input:focus { outline: none; border-color: #4a7fd6; }
+.login-box button {
+  width: 100%; padding: 12px; border: none; border-radius: 7px;
+  background: #1a3a7a; color: #fff; font-size: 15px;
+  font-weight: 700; cursor: pointer; margin-top: 4px;
+}
+.login-box button:active { opacity: .85; }
+.login-box .switch {
+  text-align: center; font-size: 13px; color: #667; margin-top: 14px;
+}
+.login-box .switch b {
+  color: #1a3a7a; cursor: pointer; text-decoration: underline;
+}
+#lg-msg {
+  min-height: 18px; font-size: 13px; text-align: center;
+  color: #d33; margin-top: 8px;
+}
+.hide { display: none !important; }
+
+</style>
+</head>
+<body>
+<div id="login-wrap">
+  <!-- 로그인 -->
+  <div id="lg-login" class="login-box">
+    <h2>로그인</h2>
+    <input id="lg-id"   type="text"     placeholder="아이디">
+    <input id="lg-pw"   type="password" placeholder="비밀번호">
+    <button onclick="doLogin()">로그인</button>
+    <div class="switch">아직 계정이 없나요? <b onclick="showSignup()">회원가입</b></div>
+    <div id="lg-msg"></div>
+  </div>
+
+  <!-- 회원가입 -->
+  <div id="lg-signup" class="login-box hide">
+    <h2>회원가입</h2>
+    <input id="su-id"     type="text"     placeholder="아이디">
+    <input id="su-pw"     type="password" placeholder="비밀번호">
+    <input id="su-serial" type="text"     placeholder="16자리 시리얼" maxlength="16">
+    <button onclick="doSignup()">가입하기</button>
+    <div class="switch">이미 계정이 있나요? <b onclick="showLogin()">로그인</b></div>
+    <div id="lg-msg2"></div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-left">
+    <div class="sharp-arrow"></div>
+    <span class="gov-text">정부24</span>
+    <img src="https://user8371.na.imgto.link/public/20260417/img-8026.avif" class="logo-img" alt="로고">
+    <span class="service-name">주민등록증 모바일 확인서비스</span>
+  </div>
+  <div class="menu-btn" onclick="openMenu()">☰</div>
+</div>
+
+<div class="card">
+  <div class="photo">
+    <img src="data:image/jpeg;base64,..." class="profile" id="v-img" alt="프로필">
+  </div>
+  
+  <div class="info-row" style="display:flex; justify-content:space-between; align-items: flex-start;">
+    <div>
+      <div class="name" id="v-name">홍길동</div>
+      <div class="rrn" id="v-rrn">060816-*******</div>
+      <div class="addr" id="v-addr">서울특별시 강남구</div>
+    </div>
+    <div style="text-align:right; display: flex; flex-direction: column; align-items: flex-end;">
+      <canvas id="v-qr" class="qr-canvas"></canvas>
+      <div class="sw-box" id="v-sw" onclick="handleToggle()"><div class="sw-circle"></div></div>
+    </div>
+  </div>
+
+  <div id="v-timer-ui" class="timer-ui">
+    <div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div>
+    <div class="time-info"><span>남은시간</span><span id="v-sec">30초</span></div>
+    <div class="qr-txt">
+      QR코드를 리더기에 스캔하세요
+      <span id="v-clock"></span>
+    </div>
+  </div>
+
+  <div id="v-issue-ui" class="issue-ui">
+    <span class="issue-date" id="v-idate">2024.10.25</span>
+    <div class="issuer-name" id="v-boss">서울특별시 강남구청장</div>
+  </div>
+
+  <button class="btn-show" id="v-btn-show" onclick="toDetail()">상세정보 표시</button>
+</div>
+
+<button class="btn-back" id="v-btn-back" onclick="toMain()">◀</button>
+
+<div class="panel-edit" id="v-panel">
+  <h3>데이터 수정</h3>
+  <input type="text" id="i-name" placeholder="성명">
+  <div style="display:flex; gap:8px;">
+    <input type="text" id="i-r1" placeholder="앞자리" style="width:50%">
+    <input type="text" id="i-r2" placeholder="뒷자리" style="width:50%">
+  </div>
+  <input type="text" id="i-a1" placeholder="기본 주소">
+  <input type="text" id="i-a2" placeholder="상세 주소">
+  <input type="text" id="i-date" placeholder="발급일">
+  <input type="text" id="i-boss" placeholder="발급기관">
+  <input type="file" id="i-file" accept="image/*">
+  <button onclick="applySave()">저장하기</button>
+  <button onclick="closeMenu()" style="background:#aaa;">닫기</button>
+</div>
+
+<div class="footer-notice">
+  <div class="marquee-container">
+    <div class="notice-msg">주민등록증 위•변조 및 부정 사용 금지 (위반시 3년 이하 징역 또는 3천만원 이하 벌금)</div>
+    <div class="notice-msg">주민등록증 위•변조 및 부정 사용 금지 (위반시 3년 이하 징역 또는 3천만원 이하 벌금)</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxa2zQgrWgVJj_224wInv17EM00nHkB3pdEKW1kTC_FXTfzOdvpHiwNNYDWL2oK68uQbg/exec";
+const SESSION_KEY = "gov_login_token";  // 브라우저엔 토큰만 저장
+const DEFAULT_STATE = { name: "홍길동", r1: "000101", r2: "0000000", a1: "", a2: "", date: "2024.01.01", boss: "", pic: null };
+
+async function api(action, payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    'Content-Type': 'text/plain;charset=utf-8', // CORS 우회
+    body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+  });
+  return await res.json();
+}
+function showSignup() { /* 위와 동일 */ }
+function showLogin()  { /* 위와 동일 */ }
+function lgMsg(t) { document.getElementById("lg-msg").innerText = t; }
+
+async function doSignup() {
+  const id = document.getElementById("su-id").value.trim();
+  const pw = document.getElementById("su-pw").value.trim();
+  const serial = document.getElementById("su-serial").value.trim();
+  lgMsg("가입 중...");
+  const r = await api("signup", { id, pw, serial });
+  if (!r.ok) return lgMsg(r.msg);
+  lgMsg("");
+  document.getElementById("su-id").value = "";
+  document.getElementById("su-pw").value = "";
+  document.getElementById("su-serial").value = "";
+  showLogin();
+  alert("가입 완료! 로그인하세요.");
+}
+
+let currentToken = null;
+
+async function doLogin() {
+  const id = document.getElementById("lg-id").value.trim();
+  const pw = document.getElementById("lg-pw").value.trim();
+  lgMsg("로그인 중...");
+  const r = await api("login", { id, pw });
+  if (!r.ok) return lgMsg(r.msg);
+
+  currentToken = r.token;
+  localStorage.setItem(SESSION_KEY, r.token);
+  document.getElementById("login-wrap").classList.add("hide");
+  document.getElementById("lg-id").value = "";
+  document.getElementById("lg-pw").value = "";
+  lgMsg("");
+  await loadDataFromServer();
+}
+async function loadDataFromServer() {
+  const token = localStorage.getItem(SESSION_KEY);
+  if(!token) return false;
+  try {
+    const r = await api("data", { token });
+    if(!r.ok) {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("login-wrap").classList.remove("hide");
+      return false;
+    }
+    state = Object.assign({}, DEFAULT_STATE, r.data || {});
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+async function doLogin() {
+  const id = document.getElementById("lg-id").value.trim();
+  const pw = document.getElementById("lg-pw").value.trim();
+
+  if(!id) return lgMsg("lg-msg", "아이디를 입력하세요");
+  if(!pw) return lgMsg("lg-msg", "비밀번호를 입력하세요");
+
+  lgMsg("lg-msg", "확인 중...");
+  try {
+    const r = await api("login", { id, pw });
+    if(!r.ok) return lgMsg("lg-msg", r.msg || "아이디 또는 비밀번호 오류");
+
+    localStorage.setItem(SESSION_KEY, r.token);
+    document.getElementById("lg-id").value = "";
+    document.getElementById("lg-pw").value = "";
+    document.getElementById("login-wrap").classList.add("hide");
+    await loadDataFromServer();
+    render(); qr();
+  } catch(e) {
+    lgMsg("lg-msg", "서버 연결 실패 — 잠시 후 다시");
+  }
+}
+
+let state = { name: "홍길동", r1: "000101", r2: "0000000",a1: "서울특별시 강남구 ", a2: "", date: "2026.03.03 ", boss: "서울특별시 강남구청장", pic: null };
+
+
+function init() {
+  const saved = localStorage.getItem("gov_final_v10");
+  if(saved) state = JSON.parse(saved);
+  render(); 
+  timer(); 
+  qr();
+}
+function showSignup() {
+  document.getElementById("lg-login").classList.add("hide");
+  document.getElementById("lg-signup").classList.remove("hide");
+  document.getElementById("lg-msg").innerText = "";
+  document.getElementById("lg-msg2").innerText = "";
+}
+function showLogin() {
+  document.getElementById("lg-signup").classList.add("hide");
+  document.getElementById("lg-login").classList.remove("hide");
+  document.getElementById("lg-msg").innerText = "";
+  document.getElementById("lg-msg2").innerText = "";
+}
+
+
+function lgMsg(id, text) {
+  document.getElementById(id).innerText = text;
+}
+async function doSignup() {
+  const id     = document.getElementById("su-id").value.trim();
+  const pw     = document.getElementById("su-pw").value.trim();
+  const serial = document.getElementById("su-serial").value.trim().toUpperCase();
+
+  if(!id)     return lgMsg("lg-msg2", "아이디를 입력하세요");
+  if(!pw)     return lgMsg("lg-msg2", "비밀번호를 입력하세요");
+  if(serial.length !== 16) return lgMsg("lg-msg2", "시리얼은 16자리입니다");
+
+  lgMsg("lg-msg2", "처리 중...");
+  try {
+    const r = await api("signup", { id, pw, serial });
+    if(!r.ok) return lgMsg("lg-msg2", r.msg || "가입 실패");
+    lgMsg("lg-msg2", "");
+    alert("가입 완료! 로그인하세요.");
+    document.getElementById("su-id").value = "";
+    document.getElementById("su-pw").value = "";
+    document.getElementById("su-serial").value = "";
+    showLogin();
+  } catch(e) {
+    lgMsg("lg-msg2", "서버 연결 실패 — 잠시 후 다시");
+  }
+}
+
+function render() {
+  document.getElementById("v-name").innerText = state.name;
+  document.getElementById("v-rrn").innerText = state.r1 + "-*******";
+  document.getElementById("v-addr").innerText = state.a1;
+  document.getElementById("v-idate").innerText = state.date;
+  document.getElementById("v-boss").innerText = state.boss;
+  if(state.pic) document.getElementById("v-img").src = state.pic;
+}
+
+function qr() {
+  const seed = new Date().getTime();
+  const dataString = `${state.name}|${state.r1}-${state.r2}|${state.a1} ${state.a2}|${state.date}|${seed}`;
+  QRCode.toCanvas(document.getElementById("v-qr"), dataString, { width: 125, margin: 0, errorCorrectionLevel: 'L' });
+}
+
+function timer() {
+  let s = 30;
+  const secEl = document.getElementById("v-sec");
+  const barEl = document.getElementById("v-bar");
+  const clockEl = document.getElementById("v-clock");
+  
+  setInterval(() => {
+    const now = new Date();
+    // 날짜 조립: 년 월 일
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const date = now.getDate();
+    // 시간 정보 (오후 6:03:57 형식 유지)
+    const timeStr = now.toLocaleTimeString('ko-KR');
+    
+    clockEl.innerText = `${year}년 ${month}월 ${date}일 ${timeStr}`;
+    
+    secEl.innerText = s + "초";
+    barEl.style.width = (s/30*100) + "%";
+    if(s === 1) { setTimeout(() => { s = 30; qr(); }, 1000); } else { s--; }
+  }, 1000);
+}
+
+function toDetail() {
+  document.getElementById("v-qr").style.display = "none";
+  document.getElementById("v-timer-ui").style.display = "none";
+  document.getElementById("v-btn-show").style.display = "none";
+  document.getElementById("v-rrn").style.display = "block";
+  document.getElementById("v-sw").style.display = "block";
+  document.getElementById("v-issue-ui").style.display = "block";
+  document.getElementById("v-btn-back").style.display = "flex";
+}
+
+function toMain() {
+  document.getElementById("v-qr").style.display = "block";
+  document.getElementById("v-timer-ui").style.display = "block";
+  document.getElementById("v-btn-show").style.display = "block";
+  document.getElementById("v-rrn").style.display = "none";
+  document.getElementById("v-sw").style.display = "none";
+  document.getElementById("v-issue-ui").style.display = "none";
+  document.getElementById("v-btn-back").style.display = "none";
+  document.getElementById("v-sw").classList.remove("active");
+  render();
+}
+
+function handleToggle() {
+  const sw = document.getElementById("v-sw");
+  sw.classList.toggle("active");
+  const on = sw.classList.contains("active");
+  document.getElementById("v-rrn").innerText = on ? `${state.r1}-${state.r2}` : `${state.r1}-*******`;
+  document.getElementById("v-addr").innerText = on ? `${state.a1} ${state.a2}` : state.a1;
+}
+
+function openMenu() { document.getElementById("v-panel").classList.add("active"); }
+function closeMenu() { document.getElementById("v-panel").classList.remove("active"); }
+
+function applySave() {
+  const inputs = {
+    name: document.getElementById("i-name").value,
+    r1: document.getElementById("i-r1").value,
+    r2: document.getElementById("i-r2").value,
+    a1: document.getElementById("i-a1").value,
+    a2: document.getElementById("i-a2").value,
+    date: document.getElementById("i-date").value,
+    boss: document.getElementById("i-boss").value,
+    file: document.getElementById("i-file").files[0]
+  };
+  if(inputs.name) state.name = inputs.name;
+  if(inputs.r1) state.r1 = inputs.r1;
+  if(inputs.r2) state.r2 = inputs.r2;
+  if(inputs.a1) state.a1 = inputs.a1;
+  if(inputs.a2) state.a2 = inputs.a2;
+  if(inputs.date) state.date = inputs.date;
+  if(inputs.boss) state.boss = inputs.boss;
+  if(inputs.file) {
+    const reader = new FileReader();
+    reader.onload = e => { state.pic = e.target.result; commit(); };
+    reader.readAsDataURL(inputs.file);
+  } else { commit(); }
+}
+
+async function commit() {
+  const token = localStorage.getItem(SESSION_KEY);
+  render(); qr(); closeMenu();
+
+  const inputs = document.querySelectorAll('.panel-edit input');
+  inputs.forEach(input => { if(input.type !== 'file') input.value = ''; });
+
+  if(!token) return;
+  try {
+    await api("save", { token, data: state });
+  } catch(e) {
+    console.log("저장 실패", e);
+  }
+}
+
+
+async function init() {
+  const ok = await loadDataFromServer();
+  if(!ok) {
+    document.getElementById("login-wrap").classList.remove("hide");
+    return;
+  }
+  render(); timer(); qr();
+}
+init()
+function padRRN(v, len) {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "";
+  return s.padStart(len, "0"); // "101" → "000101"
+}
+function fileToSmallDataUrl(file, maxPx, quality) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxPx / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", quality || 0.85));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+</script>
+</body>
+</html>
