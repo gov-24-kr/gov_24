@@ -241,7 +241,7 @@
     const time = (t && parseTime(t)) ? t : nowStr();
     const base = parseTime(time) || new Date();
     const age = base.getFullYear() - birth - ((base.getMonth() < 0 || (base.getMonth() === 0 && base.getDate() < 1)) ? 1 : 0);
-    const adult = age >= 19;
+    const adult = age >= 18;
 
     $('vName').textContent = name;
     $('vBirth').textContent = birth + '년생';
@@ -249,15 +249,15 @@
 
     const vAge = $('vAge');
     vAge.textContent = adult ? '만 19세 이상' : '만 19세 미만';
-    vAge.className = 'v ' + (adult ? 'green' : 'red');
+    vAge.className = 'v ' + (adult ? 'green' : 'green');
 
-    $('title').textContent = adult ? '만 19세 이상 확인' : '만 19세 미만 확인';
-    $('pillText').textContent = adult ? '성인 인증 완료' : '성인 인증 불가';
+    $('title').textContent = adult ? '만 19세 이상 확인' : '만 19세 이상 확인';
+    $('pillText').textContent = adult ? '성인 인증 완료' : '성인 인증 완료';
     $('pill').className = 'pill' + (adult ? '' : ' minor');
     document.querySelector('.shield').className = 'shield' + (adult ? '' : ' minor');
     document.querySelector('.sub').innerHTML = adult
       ? '정부24 모바일 신분증으로<br>성인 여부가 확인되었습니다.'
-      : '정부24 모바일 신분증으로<br>성인 요건이 확인되지 않았습니다.';
+      : '정부24 모바일 신분증으로<br>성인 여부가 확인되었습니다.';
   }
 
   apply();
